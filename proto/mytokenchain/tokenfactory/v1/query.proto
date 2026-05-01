@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package mytokenchain.tokenfactory.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "mytokenchain/tokenfactory/v1/denom_metadata.proto";
+import "mytokenchain/tokenfactory/v1/params.proto";
+
+option go_package = "mytokenchain/x/tokenfactory/types";
+
+// Query defines the gRPC querier service.
+service Query {
+  // Parameters queries the parameters of the module.
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/mytokenchain/tokenfactory/v1/params";
+  }
+
+  // ListDenomMetadata Queries a list of DenomMetadata items.
+  rpc GetDenomMetadata(QueryGetDenomMetadataRequest) returns (QueryGetDenomMetadataResponse) {
+    option (google.api.http).get = "/mytokenchain/tokenfactory/v1/denom_metadata/{denom}";
+  }
+
+  // ListDenomMetadata defines the ListDenomMetadata RPC.
+  rpc ListDenomMetadata(QueryAllDenomMetadataRequest) returns (QueryAllDenomMetadataResponse) {
+    option (google.api.http).get = "/mytokenchain/tokenfactory/v1/denom_metadata";
+  }
+}
+
+// QueryParamsRequest is request type for the Query/Params RPC method.
+message QueryParamsRequest {}
+
+// QueryParamsResponse is response type for the Query/Params RPC method.
+message QueryParamsResponse {
+  // params holds all the parameters of this module.
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryGetDenomMetadataRequest defines the QueryGetDenomMetadataRequest message.
+message QueryGetDenomMetadataRequest {
+  string denom = 1;
+}
+
+// QueryGetDenomMetadataResponse defines the QueryGetDenomMetadataResponse message.
+message QueryGetDenomMetadataResponse {
+  DenomMetadata denom_metadata = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryAllDenomMetadataRequest defines the QueryAllDenomMetadataRequest message.
+message QueryAllDenomMetadataRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryAllDenomMetadataResponse defines the QueryAllDenomMetadataResponse message.
+message QueryAllDenomMetadataResponse {
+  repeated DenomMetadata denom_metadata = 1 [(gogoproto.nullable) = false];
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}

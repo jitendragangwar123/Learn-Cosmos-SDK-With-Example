@@ -1,0 +1,18 @@
+syntax = "proto3";
+package mytokenchain.tokenfactory.v1;
+
+option go_package = "mytokenchain/x/tokenfactory/types";
+
+// DenomMetadata defines the DenomMetadata message.
+message DenomMetadata {
+  string denom = 1;
+  string description = 2;
+  string ticker = 3;
+  uint64 precision = 4;
+  string max_supply = 5;
+  string current_supply = 6;
+  string admin = 7;
+  repeated string minters = 8;
+  repeated string burners = 9;
+  string creator = 10;
+}
